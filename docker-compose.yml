@@ -1,0 +1,28 @@
+# Versão do Docker Compose
+version: '3.8'
+
+# Definir os serviços (containers)
+services:
+
+  # Serviço 1: Nosso site Nginx customizado
+  meu-site-nginx:
+    # 'build' diz ao Compose para construir a imagem
+    # a partir do Dockerfile no diretório ./nginx-site
+    build:
+      context: ./nginx-site
+    ports:
+      # Mapeia a porta 8080 do seu computador (host)
+      # para a porta 80 do container (onde o Nginx roda)
+      - "8080:80"
+    container_name: site-nginx
+
+  # Serviço 2: n8n (Ferramenta de Automação)
+  n8n:
+    # 'image' diz ao Compose para baixar (pull) esta imagem
+    # do Docker Hub (n8nio/n8n)
+    image: n8nio/n8n
+    ports:
+      # Mapeia a porta 5678 do seu computador (host)
+      # para a porta 5678 do container (onde o n8n roda)
+      - "5678:5678"
+    container_name: n8n
